@@ -1,0 +1,211 @@
+
+================================================================
+== 0. LAB SETUP (client namespace + services to test)
+================================================================
+root@ubuntu-lab:~# grep PRETTY_NAME /etc/os-release; uname -r
+PRETTY_NAME="Ubuntu 24.04.5 LTS"
+6.18.44-fc-v1782
+
+root@ubuntu-lab:~# ip netns add client
+
+root@ubuntu-lab:~# ip link add veth-host type veth peer name veth-client
+
+root@ubuntu-lab:~# ip link set veth-client netns client
+
+root@ubuntu-lab:~# ip addr add 10.44.0.1/24 dev veth-host && ip link set veth-host up
+
+root@ubuntu-lab:~# ip netns exec client ip addr add 10.44.0.2/24 dev veth-client
+
+root@ubuntu-lab:~# ip netns exec client ip link set veth-client up; ip netns exec client ip link set lo up
+
+root@ubuntu-lab:~# mkdir -p /run/sshd && /usr/sbin/sshd
+
+root@ubuntu-lab:~# (nohup nc -lk -p 23 >/dev/null 2>&1 &) ; sleep 1
+
+root@ubuntu-lab:~# ss -tlnp | grep -E ':(22|23) '
+LISTEN 0      1            0.0.0.0:23         0.0.0.0:*    users:(("nc",pid=1324,fd=3))            
+LISTEN 0      128          0.0.0.0:22         0.0.0.0:*    users:(("sshd",pid=1322,fd=3))          
+
+
+================================================================
+== 1. OPEN THE FIREWALL TOOL (UFW) - hint 1
+================================================================
+root@ubuntu-lab:~# ufw version | head -1
+ufw 0.36.2
+
+
+================================================================
+== 2. LIST CURRENT FIREWALL RULES - hint 2
+================================================================
+root@ubuntu-lab:~# ufw status verbose
+Status: inactive
+
+root@ubuntu-lab:~# iptables -S INPUT
+-P INPUT ACCEPT
+
+
+================================================================
+== BASELINE TEST: firewall inactive, connect from client to ports 23 and 22
+================================================================
+client$ timeout 6 telnet 10.44.0.1 23 </dev/null; echo "[telnet exit code: $?]"
+Trying 10.44.0.1...
+Connected to 10.44.0.1.
+Escape character is '^]'.
+Connection closed by foreign host.
+[telnet exit code: 0]
+
+client$ nc -zv -w 3 10.44.0.1 23; echo "[nc exit code: $?]"
+Connection to 10.44.0.1 23 port [tcp/telnet] succeeded!
+[nc exit code: 0]
+
+client$ nc -zv -w 3 10.44.0.1 22; echo "[nc exit code: $?]"
+Connection to 10.44.0.1 22 port [tcp/ssh] succeeded!
+[nc exit code: 0]
+
+
+================================================================
+== 3. ADD RULES: allow SSH 22 (hint 5) and block inbound Telnet 23 (hint 3)
+================================================================
+# Lab note: incoming policy is set to ALLOW only during this test, so that blocking port 23
+# can be shown to be caused by the deny rule itself and not by the default policy.
+root@ubuntu-lab:~# ufw default allow outgoing
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+
+root@ubuntu-lab:~# ufw default allow incoming
+Default incoming policy changed to 'allow'
+(be sure to update your rules accordingly)
+
+root@ubuntu-lab:~# ufw allow 22/tcp comment 'Allow SSH'
+Rules updated
+
+root@ubuntu-lab:~# ufw deny 23/tcp comment 'Block Telnet (test rule)'
+Rules updated
+
+root@ubuntu-lab:~# ufw --force enable
+Firewall is active and enabled on system startup
+
+root@ubuntu-lab:~# ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                   # Allow SSH
+[ 2] 23/tcp                     DENY IN     Anywhere                   # Block Telnet (test rule)
+
+
+root@ubuntu-lab:~# ufw status verbose
+Status: active
+Logging: on (low)
+Default: allow (incoming), allow (outgoing), disabled (routed)
+New profiles: skip
+
+To                         Action      From
+--                         ------      ----
+22/tcp                     ALLOW IN    Anywhere                   # Allow SSH
+23/tcp                     DENY IN     Anywhere                   # Block Telnet (test rule)
+
+
+root@ubuntu-lab:~# cat /etc/ufw/user.rules | sed -n '/### RULES ###/,/### END RULES ###/p'
+### RULES ###
+
+### tuple ### allow tcp 22 0.0.0.0/0 any 0.0.0.0/0 in comment=416c6c6f7720535348
+-A ufw-user-input -p tcp --dport 22 -j ACCEPT
+
+### tuple ### deny tcp 23 0.0.0.0/0 any 0.0.0.0/0 in comment=426c6f636b2054656c6e65742028746573742072756c6529
+-A ufw-user-input -p tcp --dport 23 -j DROP
+
+### END RULES ###
+
+root@ubuntu-lab:~# cp /etc/ufw/user.rules /tmp/user.rules.with-block-23
+
+
+================================================================
+== 4. TEST THE RULE: connect from client to port 23 (should fail) and 22 (should work) - hint 4
+================================================================
+client$ timeout 6 telnet 10.44.0.1 23 </dev/null; echo "[telnet exit code: $?]"
+[telnet exit code: 124]
+
+client$ nc -zv -w 3 10.44.0.1 23; echo "[nc exit code: $?]"
+nc: connect to 10.44.0.1 port 23 (tcp) timed out: Operation now in progress
+[nc exit code: 1]
+
+client$ nc -zv -w 3 10.44.0.1 22; echo "[nc exit code: $?]"
+Connection to 10.44.0.1 22 port [tcp/ssh] succeeded!
+[nc exit code: 0]
+
+root@ubuntu-lab:~# iptables -L ufw-user-input -n -v
+Chain ufw-user-input (1 references)
+ pkts bytes target     prot opt in     out     source               destination         
+    1    60 ACCEPT     6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:22
+    9   540 DROP       6    --  *      *       0.0.0.0/0            0.0.0.0/0            tcp dpt:23
+
+
+================================================================
+== 6. REMOVE THE TEST BLOCK RULE - hint 6
+================================================================
+root@ubuntu-lab:~# ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                   # Allow SSH
+[ 2] 23/tcp                     DENY IN     Anywhere                   # Block Telnet (test rule)
+
+
+root@ubuntu-lab:~# ufw --force delete deny 23/tcp
+Rule deleted
+
+root@ubuntu-lab:~# ufw status numbered
+Status: active
+
+     To                         Action      From
+     --                         ------      ----
+[ 1] 22/tcp                     ALLOW IN    Anywhere                   # Allow SSH
+
+
+
+================================================================
+== RE-TEST after removing the block rule (port 23 should connect again)
+================================================================
+client$ timeout 6 telnet 10.44.0.1 23 </dev/null; echo "[telnet exit code: $?]"
+Trying 10.44.0.1...
+Connected to 10.44.0.1.
+Escape character is '^]'.
+Connection closed by foreign host.
+[telnet exit code: 0]
+
+client$ nc -zv -w 3 10.44.0.1 23; echo "[nc exit code: $?]"
+Connection to 10.44.0.1 23 port [tcp/telnet] succeeded!
+[nc exit code: 0]
+
+client$ nc -zv -w 3 10.44.0.1 22; echo "[nc exit code: $?]"
+Connection to 10.44.0.1 22 port [tcp/ssh] succeeded!
+[nc exit code: 0]
+
+
+================================================================
+== RESTORE ORIGINAL STATE (firewall back to inactive, defaults restored)
+================================================================
+root@ubuntu-lab:~# ufw --force reset | grep -v Backing
+
+
+root@ubuntu-lab:~# ufw default deny incoming; ufw default allow outgoing
+Default incoming policy changed to 'deny'
+(be sure to update your rules accordingly)
+Default outgoing policy changed to 'allow'
+(be sure to update your rules accordingly)
+
+root@ubuntu-lab:~# ufw status verbose
+Status: inactive
+
+
+================================================================
+== CLEAN UP LAB
+================================================================
+root@ubuntu-lab:~# pkill -f 'nc -lk -p 23'; pkill -x sshd; ip netns del client; ip link del veth-host 2>/dev/null; echo lab removed
+lab removed
+
+root@ubuntu-lab:~# date -u '+Session finished: %Y-%m-%d %H:%M:%S UTC'
+Session finished: 2026-12-15 15:24:34 UTC
+
