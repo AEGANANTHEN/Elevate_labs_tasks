@@ -1,0 +1,13 @@
+$ tshark -r capture/task5-capture.pcap -Y icmp
+    3   0.000022    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x03fd, seq=1/256, ttl=64
+    4   0.000044    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x03fd, seq=1/256, ttl=64 (request in 3)
+    5   1.027743    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x03fd, seq=2/512, ttl=64
+    6   1.027770    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x03fd, seq=2/512, ttl=64 (request in 5)
+    7   2.051699    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x03fd, seq=3/768, ttl=64
+    8   2.051722    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x03fd, seq=3/768, ttl=64 (request in 7)
+    9   3.075756    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x03fd, seq=4/1024, ttl=64
+   10   3.075803    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x03fd, seq=4/1024, ttl=64 (request in 9)
+   86  13.218163    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x041d, seq=1/256, ttl=64
+   87  13.218169    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x041d, seq=1/256, ttl=64 (request in 86)
+   92  14.243686    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x041d, seq=2/512, ttl=64
+   93  14.243717    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x041d, seq=2/512, ttl=64 (request in 92)

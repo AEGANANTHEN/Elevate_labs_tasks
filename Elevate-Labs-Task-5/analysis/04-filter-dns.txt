@@ -1,0 +1,23 @@
+$ tshark -r capture/task5-capture.pcap -Y dns
+   11   3.095056    10.44.0.2 → 10.44.0.1    DNS 95 Standard query 0xb436 A www.lab.test OPT
+   12   3.095208    10.44.0.1 → 10.44.0.2    DNS 99 Standard query response 0xb436 A www.lab.test A 10.44.0.1 OPT
+   13   3.113191    10.44.0.2 → 10.44.0.1    DNS 91 Standard query 0x7172 A lab.test OPT
+   14   3.113319    10.44.0.1 → 10.44.0.2    DNS 95 Standard query response 0x7172 A lab.test A 10.44.0.1 OPT
+   15   3.141109    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xad11 A www.lab.test
+   16   3.141284    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0xad11 A www.lab.test A 10.44.0.1
+   29   3.163155    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xd45c A www.lab.test
+   30   3.163305    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0xd45c A www.lab.test A 10.44.0.1
+   43   3.174405    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xdfb5 A www.lab.test
+   44   3.174603    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0xdfb5 A www.lab.test A 10.44.0.1
+   57   3.188159    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0x3c69 A www.lab.test
+   58   3.188268    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0x3c69 A www.lab.test A 10.44.0.1
+   78   3.206204    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0x9ff7 A www.lab.test
+   79   3.206315    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0x9ff7 A www.lab.test A 10.44.0.1
+   82  13.217861    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xb9a4 A www.lab.test
+   83  13.217891    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xa9a7 AAAA www.lab.test
+   84  13.218028    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0xb9a4 A www.lab.test A 10.44.0.1
+   85  13.218074    10.44.0.1 → 10.44.0.2    DNS 72 Standard query response 0xa9a7 Refused AAAA www.lab.test
+   88  13.218203    10.44.0.2 → 10.44.0.1    DNS 82 Standard query 0xea9f PTR 1.0.44.10.in-addr.arpa
+   89  13.218420    10.44.0.1 → 10.44.0.2    DNS 82 Standard query response 0xea9f Refused PTR 1.0.44.10.in-addr.arpa
+   90  13.218480    10.44.0.2 → 10.44.0.1    DNS 82 Standard query 0xea9f PTR 1.0.44.10.in-addr.arpa
+   91  13.218516    10.44.0.1 → 10.44.0.2    DNS 82 Standard query response 0xea9f Refused PTR 1.0.44.10.in-addr.arpa

@@ -1,0 +1,2 @@
+$ tshark -r capture/task5-capture.pcap -Y http.request.method=="POST" -T fields -e frame.number -e ip.src -e http.host -e http.request.uri -e http.file_data
+48	10.44.0.2	www.lab.test	/login	757365723d64656d6f26706173733d64656d6f313233

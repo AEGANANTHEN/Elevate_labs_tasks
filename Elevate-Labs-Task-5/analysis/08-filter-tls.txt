@@ -1,0 +1,10 @@
+$ tshark -r capture/task5-capture.pcap -Y tls
+   62   3.190824    10.44.0.2 → 10.44.0.1    TLSv1 583 Client Hello (SNI=www.lab.test)
+   64   3.193374    10.44.0.1 → 10.44.0.2    TLSv1.3 1409 Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
+   66   3.194541    10.44.0.2 → 10.44.0.1    TLSv1.3 146 Change Cipher Spec, Application Data
+   67   3.194758    10.44.0.2 → 10.44.0.1    TLSv1.3 173 Application Data
+   68   3.195010    10.44.0.1 → 10.44.0.2    TLSv1.3 321 Application Data
+   69   3.195076    10.44.0.1 → 10.44.0.2    TLSv1.3 321 Application Data
+   71   3.195134    10.44.0.1 → 10.44.0.2    TLSv1.3 380 Application Data
+   72   3.195140    10.44.0.1 → 10.44.0.2    TLSv1.3 90 Application Data
+   74   3.195197    10.44.0.2 → 10.44.0.1    TLSv1.3 90 Application Data

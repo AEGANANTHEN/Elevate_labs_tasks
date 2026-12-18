@@ -1,0 +1,19 @@
+$ tshark -r capture/task5-capture.pcap -q -z io,phs
+
+===================================================================
+Protocol Hierarchy Statistics
+Filter: 
+
+eth                                      frames:93 bytes:11669
+  arp                                    frames:2 bytes:84
+  ip                                     frames:91 bytes:11585
+    icmp                                 frames:12 bytes:1176
+    udp                                  frames:22 bytes:1812
+      dns                                frames:22 bytes:1812
+    tcp                                  frames:57 bytes:8597
+      http                               frames:6 bytes:1680
+        data-text-lines                  frames:3 bytes:1138
+          tcp.segments                   frames:3 bytes:1138
+        urlencoded-form                  frames:1 bytes:238
+      tls                                frames:9 bytes:3513
+===================================================================

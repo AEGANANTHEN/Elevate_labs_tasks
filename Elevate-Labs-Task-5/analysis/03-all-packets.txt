@@ -1,0 +1,94 @@
+$ tshark -r capture/task5-capture.pcap
+    1   0.000000 d2:f6:83:9d:72:b5 → Broadcast    ARP 42 Who has 10.44.0.1? Tell 10.44.0.2
+    2   0.000020 22:f6:09:2f:c2:64 → d2:f6:83:9d:72:b5 ARP 42 10.44.0.1 is at 22:f6:09:2f:c2:64
+    3   0.000022    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x03fd, seq=1/256, ttl=64
+    4   0.000044    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x03fd, seq=1/256, ttl=64 (request in 3)
+    5   1.027743    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x03fd, seq=2/512, ttl=64
+    6   1.027770    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x03fd, seq=2/512, ttl=64 (request in 5)
+    7   2.051699    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x03fd, seq=3/768, ttl=64
+    8   2.051722    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x03fd, seq=3/768, ttl=64 (request in 7)
+    9   3.075756    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x03fd, seq=4/1024, ttl=64
+   10   3.075803    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x03fd, seq=4/1024, ttl=64 (request in 9)
+   11   3.095056    10.44.0.2 → 10.44.0.1    DNS 95 Standard query 0xb436 A www.lab.test OPT
+   12   3.095208    10.44.0.1 → 10.44.0.2    DNS 99 Standard query response 0xb436 A www.lab.test A 10.44.0.1 OPT
+   13   3.113191    10.44.0.2 → 10.44.0.1    DNS 91 Standard query 0x7172 A lab.test OPT
+   14   3.113319    10.44.0.1 → 10.44.0.2    DNS 95 Standard query response 0x7172 A lab.test A 10.44.0.1 OPT
+   15   3.141109    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xad11 A www.lab.test
+   16   3.141284    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0xad11 A www.lab.test A 10.44.0.1
+   17   3.141511    10.44.0.2 → 10.44.0.1    TCP 74 46980 → 80 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=2805160500 TSecr=0 WS=1024
+   18   3.141525    10.44.0.1 → 10.44.0.2    TCP 74 80 → 46980 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=11052968 TSecr=2805160500 WS=1024
+   19   3.141538    10.44.0.2 → 10.44.0.1    TCP 66 46980 → 80 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=2805160500 TSecr=11052968
+   20   3.141597    10.44.0.2 → 10.44.0.1    HTTP 151 GET /index.html HTTP/1.1 
+   21   3.141602    10.44.0.1 → 10.44.0.2    TCP 66 80 → 46980 [ACK] Seq=1 Ack=86 Win=65536 Len=0 TSval=11052968 TSecr=2805160500
+   22   3.149715    10.44.0.1 → 10.44.0.2    TCP 253 HTTP/1.0 200 OK  [TCP segment of a reassembled PDU]
+   23   3.149767    10.44.0.2 → 10.44.0.1    TCP 66 46980 → 80 [ACK] Seq=86 Ack=188 Win=64512 Len=0 TSval=2805160508 TSecr=11052976
+   24   3.149831    10.44.0.1 → 10.44.0.2    HTTP 314 HTTP/1.0 200 OK  (text/html)
+   25   3.149834    10.44.0.2 → 10.44.0.1    TCP 66 46980 → 80 [ACK] Seq=86 Ack=436 Win=64512 Len=0 TSval=2805160508 TSecr=11052976
+   26   3.149874    10.44.0.1 → 10.44.0.2    TCP 66 80 → 46980 [FIN, ACK] Seq=436 Ack=86 Win=65536 Len=0 TSval=11052976 TSecr=2805160508
+   27   3.150403    10.44.0.2 → 10.44.0.1    TCP 66 46980 → 80 [FIN, ACK] Seq=86 Ack=437 Win=64512 Len=0 TSval=2805160508 TSecr=11052976
+   28   3.150417    10.44.0.1 → 10.44.0.2    TCP 66 80 → 46980 [ACK] Seq=437 Ack=87 Win=65536 Len=0 TSval=11052976 TSecr=2805160508
+   29   3.163155    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xd45c A www.lab.test
+   30   3.163305    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0xd45c A www.lab.test A 10.44.0.1
+   31   3.163519    10.44.0.2 → 10.44.0.1    TCP 74 46986 → 80 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=612355598 TSecr=0 WS=1024
+   32   3.163534    10.44.0.1 → 10.44.0.2    TCP 74 80 → 46986 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=4233347589 TSecr=612355598 WS=1024
+   33   3.163550    10.44.0.2 → 10.44.0.1    TCP 66 46986 → 80 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=612355598 TSecr=4233347589
+   34   3.163609    10.44.0.2 → 10.44.0.1    HTTP 153 GET /missing-page HTTP/1.1 
+   35   3.163614    10.44.0.1 → 10.44.0.2    TCP 66 80 → 46986 [ACK] Seq=1 Ack=88 Win=65536 Len=0 TSval=4233347589 TSecr=612355598
+   36   3.164473    10.44.0.1 → 10.44.0.2    TCP 252 HTTP/1.0 404 File not found  [TCP segment of a reassembled PDU]
+   37   3.164500    10.44.0.2 → 10.44.0.1    TCP 66 46986 → 80 [ACK] Seq=88 Ack=187 Win=64512 Len=0 TSval=612355599 TSecr=4233347589
+   38   3.164517    10.44.0.1 → 10.44.0.2    HTTP 401 HTTP/1.0 404 File not found  (text/html)
+   39   3.164520    10.44.0.2 → 10.44.0.1    TCP 66 46986 → 80 [ACK] Seq=88 Ack=522 Win=64512 Len=0 TSval=612355599 TSecr=4233347590
+   40   3.164549    10.44.0.1 → 10.44.0.2    TCP 66 80 → 46986 [FIN, ACK] Seq=522 Ack=88 Win=65536 Len=0 TSval=4233347590 TSecr=612355599
+   41   3.164598    10.44.0.2 → 10.44.0.1    TCP 66 46986 → 80 [FIN, ACK] Seq=88 Ack=523 Win=64512 Len=0 TSval=612355599 TSecr=4233347590
+   42   3.164604    10.44.0.1 → 10.44.0.2    TCP 66 80 → 46986 [ACK] Seq=523 Ack=89 Win=65536 Len=0 TSval=4233347590 TSecr=612355599
+   43   3.174405    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xdfb5 A www.lab.test
+   44   3.174603    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0xdfb5 A www.lab.test A 10.44.0.1
+   45   3.174934    10.44.0.2 → 10.44.0.1    TCP 74 47000 → 80 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=1842829829 TSecr=0 WS=1024
+   46   3.174953    10.44.0.1 → 10.44.0.2    TCP 74 80 → 47000 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=3540568082 TSecr=1842829829 WS=1024
+   47   3.174967    10.44.0.2 → 10.44.0.1    TCP 66 47000 → 80 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=1842829829 TSecr=3540568082
+   48   3.175072    10.44.0.2 → 10.44.0.1    HTTP 238 POST /login HTTP/1.1  (application/x-www-form-urlencoded)
+   49   3.175078    10.44.0.1 → 10.44.0.2    TCP 66 80 → 47000 [ACK] Seq=1 Ack=173 Win=65536 Len=0 TSval=3540568082 TSecr=1842829829
+   50   3.175899    10.44.0.1 → 10.44.0.2    TCP 265 HTTP/1.0 501 Unsupported method ('POST')  [TCP segment of a reassembled PDU]
+   51   3.175914    10.44.0.2 → 10.44.0.1    TCP 66 47000 → 80 [ACK] Seq=173 Ack=200 Win=64512 Len=0 TSval=1842829830 TSecr=3540568083
+   52   3.175931    10.44.0.1 → 10.44.0.2    HTTP 423 HTTP/1.0 501 Unsupported method ('POST')  (text/html)
+   53   3.175934    10.44.0.2 → 10.44.0.1    TCP 66 47000 → 80 [ACK] Seq=173 Ack=557 Win=64512 Len=0 TSval=1842829830 TSecr=3540568083
+   54   3.175956    10.44.0.1 → 10.44.0.2    TCP 66 80 → 47000 [FIN, ACK] Seq=557 Ack=173 Win=65536 Len=0 TSval=3540568083 TSecr=1842829830
+   55   3.176120    10.44.0.2 → 10.44.0.1    TCP 66 47000 → 80 [FIN, ACK] Seq=173 Ack=558 Win=64512 Len=0 TSval=1842829830 TSecr=3540568083
+   56   3.176123    10.44.0.1 → 10.44.0.2    TCP 66 80 → 47000 [ACK] Seq=558 Ack=174 Win=65536 Len=0 TSval=3540568083 TSecr=1842829830
+   57   3.188159    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0x3c69 A www.lab.test
+   58   3.188268    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0x3c69 A www.lab.test A 10.44.0.1
+   59   3.188432    10.44.0.2 → 10.44.0.1    TCP 74 34356 → 443 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=290277888 TSecr=0 WS=1024
+   60   3.188447    10.44.0.1 → 10.44.0.2    TCP 74 443 → 34356 [SYN, ACK] Seq=0 Ack=1 Win=65160 Len=0 MSS=1460 SACK_PERM TSval=3513910238 TSecr=290277888 WS=1024
+   61   3.188460    10.44.0.2 → 10.44.0.1    TCP 66 34356 → 443 [ACK] Seq=1 Ack=1 Win=64512 Len=0 TSval=290277888 TSecr=3513910238
+   62   3.190824    10.44.0.2 → 10.44.0.1    TLSv1 583 Client Hello (SNI=www.lab.test)
+   63   3.190848    10.44.0.1 → 10.44.0.2    TCP 66 443 → 34356 [ACK] Seq=1 Ack=518 Win=65536 Len=0 TSval=3513910241 TSecr=290277891
+   64   3.193374    10.44.0.1 → 10.44.0.2    TLSv1.3 1409 Server Hello, Change Cipher Spec, Application Data, Application Data, Application Data, Application Data
+   65   3.193406    10.44.0.2 → 10.44.0.1    TCP 66 34356 → 443 [ACK] Seq=518 Ack=1344 Win=67584 Len=0 TSval=290277893 TSecr=3513910243
+   66   3.194541    10.44.0.2 → 10.44.0.1    TLSv1.3 146 Change Cipher Spec, Application Data
+   67   3.194758    10.44.0.2 → 10.44.0.1    TLSv1.3 173 Application Data
+   68   3.195010    10.44.0.1 → 10.44.0.2    TLSv1.3 321 Application Data
+   69   3.195076    10.44.0.1 → 10.44.0.2    TLSv1.3 321 Application Data
+   70   3.195115    10.44.0.2 → 10.44.0.1    TCP 66 34356 → 443 [ACK] Seq=705 Ack=1854 Win=73728 Len=0 TSval=290277895 TSecr=3513910245
+   71   3.195134    10.44.0.1 → 10.44.0.2    TLSv1.3 380 Application Data
+   72   3.195140    10.44.0.1 → 10.44.0.2    TLSv1.3 90 Application Data
+   73   3.195181    10.44.0.2 → 10.44.0.1    TCP 66 34356 → 443 [ACK] Seq=705 Ack=2192 Win=76800 Len=0 TSval=290277895 TSecr=3513910245
+   74   3.195197    10.44.0.2 → 10.44.0.1    TLSv1.3 90 Application Data
+   75   3.195241    10.44.0.2 → 10.44.0.1    TCP 66 34356 → 443 [FIN, ACK] Seq=729 Ack=2192 Win=76800 Len=0 TSval=290277895 TSecr=3513910245
+   76   3.195248    10.44.0.1 → 10.44.0.2    TCP 66 443 → 34356 [FIN, ACK] Seq=2192 Ack=730 Win=65536 Len=0 TSval=3513910245 TSecr=290277895
+   77   3.195261    10.44.0.2 → 10.44.0.1    TCP 66 34356 → 443 [ACK] Seq=730 Ack=2193 Win=76800 Len=0 TSval=290277895 TSecr=3513910245
+   78   3.206204    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0x9ff7 A www.lab.test
+   79   3.206315    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0x9ff7 A www.lab.test A 10.44.0.1
+   80   3.206482    10.44.0.2 → 10.44.0.1    TCP 74 43738 → 8080 [SYN] Seq=0 Win=64240 Len=0 MSS=1460 SACK_PERM TSval=672911034 TSecr=0 WS=1024
+   81   3.206491    10.44.0.1 → 10.44.0.2    TCP 54 8080 → 43738 [RST, ACK] Seq=1 Ack=1 Win=0 Len=0
+   82  13.217861    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xb9a4 A www.lab.test
+   83  13.217891    10.44.0.2 → 10.44.0.1    DNS 72 Standard query 0xa9a7 AAAA www.lab.test
+   84  13.218028    10.44.0.1 → 10.44.0.2    DNS 88 Standard query response 0xb9a4 A www.lab.test A 10.44.0.1
+   85  13.218074    10.44.0.1 → 10.44.0.2    DNS 72 Standard query response 0xa9a7 Refused AAAA www.lab.test
+   86  13.218163    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x041d, seq=1/256, ttl=64
+   87  13.218169    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x041d, seq=1/256, ttl=64 (request in 86)
+   88  13.218203    10.44.0.2 → 10.44.0.1    DNS 82 Standard query 0xea9f PTR 1.0.44.10.in-addr.arpa
+   89  13.218420    10.44.0.1 → 10.44.0.2    DNS 82 Standard query response 0xea9f Refused PTR 1.0.44.10.in-addr.arpa
+   90  13.218480    10.44.0.2 → 10.44.0.1    DNS 82 Standard query 0xea9f PTR 1.0.44.10.in-addr.arpa
+   91  13.218516    10.44.0.1 → 10.44.0.2    DNS 82 Standard query response 0xea9f Refused PTR 1.0.44.10.in-addr.arpa
+   92  14.243686    10.44.0.2 → 10.44.0.1    ICMP 98 Echo (ping) request  id=0x041d, seq=2/512, ttl=64
+   93  14.243717    10.44.0.1 → 10.44.0.2    ICMP 98 Echo (ping) reply    id=0x041d, seq=2/512, ttl=64 (request in 92)

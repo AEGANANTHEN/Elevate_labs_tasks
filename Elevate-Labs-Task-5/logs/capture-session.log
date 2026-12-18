@@ -1,0 +1,40 @@
+[15:42:42] Setting up lab
+[15:42:44] Starting capture on veth-host for 60 seconds -> capture/task5-capture.pcap
+[15:42:47] Traffic 1: ping (ICMP)
+PING 10.44.0.1 (10.44.0.1) 56(84) bytes of data.
+64 bytes from 10.44.0.1: icmp_seq=1 ttl=64 time=0.070 ms
+64 bytes from 10.44.0.1: icmp_seq=2 ttl=64 time=0.064 ms
+64 bytes from 10.44.0.1: icmp_seq=3 ttl=64 time=0.053 ms
+64 bytes from 10.44.0.1: icmp_seq=4 ttl=64 time=0.077 ms
+
+--- 10.44.0.1 ping statistics ---
+4 packets transmitted, 4 received, 0% packet loss, time 3076ms
+rtt min/avg/max/mdev = 0.053/0.066/0.077/0.008 ms
+[15:42:50] Traffic 2: DNS lookups (UDP 53)
+10.44.0.1
+10.44.0.1
+[15:42:50] Traffic 3: browse the website over HTTP (TCP 80)
+HTTP 200, 248 bytes
+HTTP 404
+HTTP 501
+[15:42:50] Traffic 4: browse the website over HTTPS (TLS on TCP 443)
+HTTPS 200, 248 bytes
+[15:42:50] Traffic 5: connection to a closed port (TCP 8080 -> RST)
+curl exit code: 7
+[15:43:00] More traffic: ping + DNS again
+PING www.lab.test (10.44.0.1) 56(84) bytes of data.
+64 bytes from 10.44.0.1: icmp_seq=1 ttl=64 time=0.018 ms
+64 bytes from 10.44.0.1: icmp_seq=2 ttl=64 time=0.062 ms
+
+--- www.lab.test ping statistics ---
+2 packets transmitted, 2 received, 0% packet loss, time 1026ms
+rtt min/avg/max/mdev = 0.018/0.040/0.062/0.022 ms
+[15:43:01] Waiting for the capture to stop...
+[15:43:44] Capture finished
+Running as user "root" and group "root". This could be dangerous.
+Capturing on 'veth-host'
+93 packets captured
+[15:43:44] Cleaning up lab
+Terminated
+Terminated
+-rw------- 1 root root 13181 Dec 18 15:43 capture/task5-capture.pcap

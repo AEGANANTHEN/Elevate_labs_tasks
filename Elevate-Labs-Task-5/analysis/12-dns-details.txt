@@ -1,0 +1,23 @@
+$ tshark -r capture/task5-capture.pcap -Y dns -T fields -e frame.number -e ip.src -e ip.dst -e dns.flags.response -e dns.qry.name -e dns.qry.type -e dns.a
+11	10.44.0.2	10.44.0.1	False	www.lab.test	1	
+12	10.44.0.1	10.44.0.2	True	www.lab.test	1	10.44.0.1
+13	10.44.0.2	10.44.0.1	False	lab.test	1	
+14	10.44.0.1	10.44.0.2	True	lab.test	1	10.44.0.1
+15	10.44.0.2	10.44.0.1	False	www.lab.test	1	
+16	10.44.0.1	10.44.0.2	True	www.lab.test	1	10.44.0.1
+29	10.44.0.2	10.44.0.1	False	www.lab.test	1	
+30	10.44.0.1	10.44.0.2	True	www.lab.test	1	10.44.0.1
+43	10.44.0.2	10.44.0.1	False	www.lab.test	1	
+44	10.44.0.1	10.44.0.2	True	www.lab.test	1	10.44.0.1
+57	10.44.0.2	10.44.0.1	False	www.lab.test	1	
+58	10.44.0.1	10.44.0.2	True	www.lab.test	1	10.44.0.1
+78	10.44.0.2	10.44.0.1	False	www.lab.test	1	
+79	10.44.0.1	10.44.0.2	True	www.lab.test	1	10.44.0.1
+82	10.44.0.2	10.44.0.1	False	www.lab.test	1	
+83	10.44.0.2	10.44.0.1	False	www.lab.test	28	
+84	10.44.0.1	10.44.0.2	True	www.lab.test	1	10.44.0.1
+85	10.44.0.1	10.44.0.2	True	www.lab.test	28	
+88	10.44.0.2	10.44.0.1	False	1.0.44.10.in-addr.arpa	12	
+89	10.44.0.1	10.44.0.2	True	1.0.44.10.in-addr.arpa	12	
+90	10.44.0.2	10.44.0.1	False	1.0.44.10.in-addr.arpa	12	
+91	10.44.0.1	10.44.0.2	True	1.0.44.10.in-addr.arpa	12	
